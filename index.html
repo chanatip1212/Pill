@@ -1,253 +1,278 @@
 
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body, #app {
-    font-family: 'Sarabun', var(--font-sans), sans-serif;
-    min-height: 100vh;
-  }
-
-  #app {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2rem 1rem 3rem;
-    min-height: 520px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .bg-particles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .particle {
-    position: absolute;
-    font-size: 18px;
-    opacity: 0;
-    animation: floatUp 4s ease-in infinite;
-  }
-
-  @keyframes floatUp {
-    0% { opacity: 0; transform: translateY(0) scale(0.5); }
-    20% { opacity: 0.7; }
-    100% { opacity: 0; transform: translateY(-200px) scale(1.2) rotate(20deg); }
-  }
-
-  .title-area {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    margin-bottom: 2rem;
-  }
-
-  .title-main {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--color-text-primary);
-    line-height: 1.4;
-    letter-spacing: -0.3px;
-  }
-
-  .title-sub {
-    font-size: 15px;
-    color: var(--color-text-secondary);
-    margin-top: 6px;
-  }
-
-  .heart-display {
-    font-size: 56px;
-    margin-bottom: 1.5rem;
-    position: relative;
-    z-index: 1;
-    animation: heartbeat 1.4s ease-in-out infinite;
-  }
-
-  @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    14% { transform: scale(1.15); }
-    28% { transform: scale(1); }
-    42% { transform: scale(1.1); }
-    56% { transform: scale(1); }
-  }
-
-  .btn-group {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .btn-yes {
-    background: linear-gradient(135deg, #f9a8d4, #f472b6);
-    color: #7c1554;
-    border: none;
-    border-radius: 999px;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 17px;
-    padding: 14px 40px;
-    cursor: pointer;
-    transition: transform 0.15s, box-shadow 0.15s;
-    box-shadow: 0 4px 16px rgba(244, 114, 182, 0.35);
-    white-space: nowrap;
-  }
-
-  .btn-yes:hover {
-    transform: scale(1.06);
-    box-shadow: 0 6px 22px rgba(244, 114, 182, 0.5);
-  }
-
-  .btn-yes:active {
-    transform: scale(0.97);
-  }
-
-  .btn-no {
-    background: var(--color-background-secondary);
-    color: var(--color-text-secondary);
-    border: 0.5px solid var(--color-border-secondary);
-    border-radius: 999px;
-    font-family: inherit;
-    font-weight: 600;
-    font-size: 14px;
-    padding: 10px 28px;
-    cursor: pointer;
-    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), opacity 0.2s, font-size 0.3s;
-    white-space: nowrap;
-    position: relative;
-  }
-
-  .btn-no:hover {
-    background: var(--color-background-primary);
-  }
-
-  .counter-text {
-    font-size: 13px;
-    color: var(--color-text-tertiary);
-    text-align: center;
-    margin-top: 4px;
-  }
-
-  .success-screen {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 12px;
-    position: relative;
-    z-index: 1;
-    animation: fadeInUp 0.5s ease;
-  }
-
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .success-emoji {
-    font-size: 64px;
-    animation: bounceIn 0.6s cubic-bezier(.34,1.56,.64,1);
-  }
-
-  @keyframes bounceIn {
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-  }
-
-  .success-title {
-    font-size: 26px;
-    font-weight: 700;
-    color: var(--color-text-primary);
-  }
-
-  .success-sub {
-    font-size: 15px;
-    color: var(--color-text-secondary);
-    max-width: 280px;
-    line-height: 1.6;
-  }
-
-  .confetti-piece {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
-    animation: confettiFall 2.5s ease-in forwards;
-  }
-
-  @keyframes confettiFall {
-    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
-    100% { opacity: 0; transform: translateY(400px) rotate(720deg); }
-  }
-
-  .shake {
-    animation: shake 0.4s ease;
-  }
-
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-8px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(5px); }
-  }
-</style>
-
-<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">แบบสอบถามว่าคิดถึงโปเต้ไหม</h2>
-
+raw
+Index · HTML
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ไป้คิดถึงโปเต้ม้ายยยยย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Sarabun', sans-serif;
+      background: #fff5f9;
+      overflow-x: hidden;
+    }
+ 
+    #app {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 2rem 1.5rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    /* particles */
+    .bg-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      font-size: clamp(14px, 3vw, 22px);
+      opacity: 0;
+      animation: floatUp 4s ease-in infinite;
+    }
+    @keyframes floatUp {
+      0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+      20%  { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-200px) scale(1.2) rotate(20deg); }
+    }
+ 
+    /* heart */
+    .heart-display {
+      font-size: clamp(44px, 12vw, 72px);
+      margin-bottom: clamp(1rem, 3vw, 1.8rem);
+      position: relative;
+      z-index: 1;
+      animation: heartbeat 1.4s ease-in-out infinite;
+      line-height: 1;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.15); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.1); }
+      56%       { transform: scale(1); }
+    }
+ 
+    /* title */
+    .title-area {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      padding: 0 0.5rem;
+    }
+    .title-main {
+      font-size: clamp(22px, 6vw, 34px);
+      font-weight: 700;
+      color: #3d0020;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .title-sub {
+      font-size: clamp(13px, 3.5vw, 16px);
+      color: #b05080;
+      margin-top: 8px;
+    }
+ 
+    /* buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 3vw, 18px);
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 360px;
+    }
+ 
+    .btn-yes {
+      background: linear-gradient(135deg, #f9a8d4, #f472b6);
+      color: #7c1554;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: clamp(16px, 4.5vw, 20px);
+      padding: clamp(12px, 3vw, 16px) clamp(32px, 8vw, 52px);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 18px rgba(244,114,182,0.35);
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-yes:hover  { box-shadow: 0 6px 22px rgba(244,114,182,0.5); }
+    .btn-yes:active { transform: scale(0.96) !important; }
+ 
+    .btn-no {
+      background: #fff0f6;
+      color: #c06080;
+      border: 1px solid #f9a8d4;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: clamp(13px, 3.5vw, 15px);
+      padding: clamp(9px, 2.5vw, 12px) clamp(24px, 6vw, 32px);
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), opacity 0.2s, font-size 0.3s;
+      white-space: nowrap;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .btn-no:hover { background: #ffe4f0; }
+ 
+    .counter-text {
+      font-size: clamp(11px, 2.8vw, 13px);
+      color: #c06080;
+      text-align: center;
+    }
+ 
+    /* success */
+    .success-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(10px, 2.5vw, 14px);
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.5s ease;
+      padding: 0 1rem;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .success-emoji {
+      font-size: clamp(52px, 14vw, 80px);
+      animation: bounceIn 0.6s cubic-bezier(.34,1.56,.64,1);
+      line-height: 1;
+    }
+    @keyframes bounceIn {
+      from { transform: scale(0); }
+      to   { transform: scale(1); }
+    }
+    .success-title {
+      font-size: clamp(20px, 5.5vw, 28px);
+      font-weight: 700;
+      color: #3d0020;
+    }
+    .success-sub {
+      font-size: clamp(13px, 3.5vw, 16px);
+      color: #b05080;
+      max-width: 300px;
+      line-height: 1.7;
+    }
+ 
+    /* confetti */
+    .confetti-piece {
+      position: absolute;
+      width: clamp(6px, 1.5vw, 9px);
+      height: clamp(6px, 1.5vw, 9px);
+      border-radius: 2px;
+      animation: confettiFall 2.5s ease-in forwards;
+    }
+    @keyframes confettiFall {
+      0%   { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(500px) rotate(720deg); }
+    }
+ 
+    .shake {
+      animation: shake 0.4s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%       { transform: translateX(-8px); }
+      40%       { transform: translateX(8px); }
+      60%       { transform: translateX(-5px); }
+      80%       { transform: translateX(5px); }
+    }
+ 
+    /* iPad specific */
+    @media (min-width: 768px) {
+      #app { padding: 3rem 2rem 4rem; }
+      .btn-group { max-width: 420px; }
+    }
+ 
+    /* landscape mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      #app {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+      .heart-display { font-size: 40px; margin-bottom: 0; }
+      .title-area { margin-bottom: 0; }
+      .btn-group { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+ 
 <div id="app">
   <div class="bg-particles" id="particles"></div>
-
+ 
   <div id="main-screen" style="display:flex;flex-direction:column;align-items:center;width:100%;">
     <div class="heart-display" id="heartDisplay">🩷</div>
-
+ 
     <div class="title-area">
       <div class="title-main">ไป้คิดถึงโปเต้ม้ายยยยย</div>
       <div class="title-sub" id="subtitle">บอกมาเลยไอหมูอ้วนไป้</div>
     </div>
-
+ 
     <div class="btn-group">
       <button class="btn-yes" id="btnYes" onclick="handleYes()">💗 คิดถึงสิ!</button>
-      <button class="btn-no" id="btnNo" onclick="handleNo()">ไม่คิดถึง</button>
+      <button class="btn-no"  id="btnNo"  onclick="handleNo()">ไม่คิดถึง</button>
       <div class="counter-text" id="counterText"></div>
     </div>
   </div>
-
+ 
   <div id="success-screen" class="success-screen">
     <div class="success-emoji" id="successEmoji">🥹</div>
     <div class="success-title" id="successTitle">ขอบคุณนะ~</div>
-    <div class="success-sub" id="successSub">เราก็คิดถึงไป้เหมือนกัน กลับบ้านละโทรกานนนน</div>
+    <div class="success-sub"   id="successSub">เราก็คิดถึงไป้เหมือนกัน กลับบ้านละโทรกานนนน</div>
   </div>
 </div>
-
+ 
 <script>
   let noCount = 0;
-  let btnYesScale = 1;
-
+ 
   const subtitles = [
     "บอกมาเลยไอหมูอ้วนไป้",
-    "คิดถึงนิดนึงก็ยังดี ",
+    "คิดถึงนิดนึงก็ยังดี",
     "แน่ใจแล้วหรอว่าไม่คิดถึง?",
     "ลองคิดดูอีกทีนะ...",
-    "เรารู้ว่าไป้คิดถึงเราอยู่ ",
+    "เรารู้ว่าไป้คิดถึงเราอยู่",
     "กดปุ่มใหญ่ๆ นั่นเถอะ 👆",
     "พอแล้วนะ! กดคิดถึงได้เลย 💢",
     "เราจะร้องไห้แล้ว T_T",
     "นี่ถ้าไม่กดปุ่มนั้น...",
     "ยืดเวลาไปทำไมไป้ >:C",
   ];
-
+ 
   const hearts = ["🩷","💗","💖","💝","💓","💞"];
-
+ 
   function spawnParticles() {
     const container = document.getElementById("particles");
     const emojis = ["🌸","✨","💫","🌷","⭐","🎀"];
@@ -258,85 +283,87 @@
       p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
       p.style.left = Math.random() * 90 + "%";
       p.style.bottom = "-20px";
-      p.style.animationDelay = (Math.random() * 3) + "s";
+      p.style.animationDelay  = (Math.random() * 3) + "s";
       p.style.animationDuration = (3 + Math.random() * 2) + "s";
       container.appendChild(p);
     }
   }
-
+ 
   function handleNo() {
     noCount++;
-    const btnNo = document.getElementById("btnNo");
-    const btnYes = document.getElementById("btnYes");
+    const btnNo      = document.getElementById("btnNo");
+    const btnYes     = document.getElementById("btnYes");
     const heartDisplay = document.getElementById("heartDisplay");
-    const subtitle = document.getElementById("subtitle");
+    const subtitle   = document.getElementById("subtitle");
     const counterText = document.getElementById("counterText");
-
-    btnYesScale = Math.min(1 + noCount * 0.18, 3.2);
-    btnYes.style.transform = `scale(${btnYesScale})`;
-    btnYes.style.fontSize = Math.min(17 + noCount * 2, 28) + "px";
-    btnYes.style.padding = `${14 + noCount * 2}px ${40 + noCount * 6}px`;
-
+ 
+    const scale = Math.min(1 + noCount * 0.18, 3.2);
+    btnYes.style.transform = `scale(${scale})`;
+    btnYes.style.fontSize  = Math.min(17 + noCount * 2, 28) + "px";
+    btnYes.style.padding   = `${14 + noCount * 2}px ${40 + noCount * 6}px`;
+ 
     btnNo.classList.add("shake");
     setTimeout(() => btnNo.classList.remove("shake"), 400);
-
+ 
     btnNo.style.fontSize = Math.max(14 - noCount * 1.2, 8) + "px";
-    btnNo.style.opacity = Math.max(1 - noCount * 0.1, 0.3);
-    btnNo.style.transform = `translate(${(Math.random()-0.5)*60}px, ${(Math.random()-0.5)*30}px)`;
-
-    heartDisplay.textContent = hearts[Math.min(noCount, hearts.length-1)];
-
-    const idx = Math.min(noCount - 1, subtitles.length - 1);
-    subtitle.textContent = subtitles[idx];
-
+    btnNo.style.opacity  = Math.max(1 - noCount * 0.1, 0.3);
+    const rx = (Math.random() - 0.5) * Math.min(60, window.innerWidth * 0.12);
+    const ry = (Math.random() - 0.5) * 30;
+    btnNo.style.transform = `translate(${rx}px, ${ry}px)`;
+ 
+    heartDisplay.textContent = hearts[Math.min(noCount, hearts.length - 1)];
+    subtitle.textContent = subtitles[Math.min(noCount - 1, subtitles.length - 1)];
+ 
     if (noCount >= 3) {
-      counterText.textContent = `กด "ไม่คิดถึง" ไปแล้ว ${noCount} ครั้ง... `;
+      counterText.textContent = `กด "ไม่คิดถึง" ไปแล้ว ${noCount} ครั้ง...`;
     }
-
     if (noCount >= 8) {
       btnNo.style.display = "none";
       counterText.textContent = "ปุ่มนั้นไม่คิดถึงไปแล้ว เหลือแต่ปุ่มนี้แล้วไป้";
     }
   }
-
+ 
   function handleYes() {
     document.getElementById("main-screen").style.display = "none";
     const successScreen = document.getElementById("success-screen");
     successScreen.style.display = "flex";
-
+ 
     if (noCount === 0) {
       document.getElementById("successTitle").textContent = "รู้อยู่แล้วว่าไป้คิดถึงเรา";
-      document.getElementById("successSub").textContent = "เราก็คิดถึงไป้เหมือนกัน กลับบ้านละโทรกานนนน";
+      document.getElementById("successSub").textContent   = "เราก็คิดถึงไป้เหมือนกัน กลับบ้านละโทรกานนนน";
       document.getElementById("successEmoji").textContent = "🥹";
     } else if (noCount <= 3) {
       document.getElementById("successTitle").textContent = "รู้อยู่แล้วว่าไป้คิดถึงเรา";
-      document.getElementById("successSub").textContent = "เราก็คิดถึงหมุอ้วนไป้้มากๆๆอยากโทรหาแน้ววว";
+      document.getElementById("successSub").textContent   = "เราก็คิดถึงหมูอ้วนไป้มากๆๆ อยากโทรหาแน้ววว";
       document.getElementById("successEmoji").textContent = "😊";
     } else {
-      document.getElementById("successTitle").textContent = "เสียใจนะที่ไม่กดจนเยอะแบบนี้ฮื่อๆๆไๆไ";
-      document.getElementById("successSub").textContent = `กด "ไม่คิดถึง" ไป ${noCount} ครั้ง กลับบ้านไปโทรกันเลยแบบนี้`;
+      document.getElementById("successTitle").textContent = "เสียใจนะที่ไม่กดจนเยอะแบบนี้ ฮื่อๆๆ";
+      document.getElementById("successSub").textContent   = `กด "ไม่คิดถึง" ไป ${noCount} ครั้ง กลับบ้านไปโทรกันเลยแบบนี้`;
       document.getElementById("successEmoji").textContent = "🤭";
     }
-
+ 
     launchConfetti();
   }
-
+ 
   function launchConfetti() {
     const colors = ["#f472b6","#fb923c","#facc15","#4ade80","#60a5fa","#c084fc","#f9a8d4"];
     const app = document.getElementById("app");
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 40; i++) {
       const c = document.createElement("div");
       c.className = "confetti-piece";
       c.style.background = colors[Math.floor(Math.random() * colors.length)];
       c.style.left = Math.random() * 100 + "%";
-      c.style.top = "-10px";
-      c.style.animationDelay = (Math.random() * 1.2) + "s";
-      c.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+      c.style.top  = "-10px";
+      c.style.animationDelay    = (Math.random() * 1.2) + "s";
+      c.style.borderRadius      = Math.random() > 0.5 ? "50%" : "2px";
       app.appendChild(c);
       setTimeout(() => c.remove(), 3500);
     }
   }
-
+ 
   spawnParticles();
   setInterval(spawnParticles, 6000);
 </script>
+</body>
+</html>
+ 
